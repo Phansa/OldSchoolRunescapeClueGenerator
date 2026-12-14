@@ -1,5 +1,6 @@
 import { TIER_DATA, TIER_LABELS, itemImageUrl, type Tier } from '../lib/data';
 import { formatGp } from '../lib/prices';
+import { formatDuration } from '../lib/trail';
 import type { TierStats } from '../lib/stats';
 
 interface Props {
@@ -23,6 +24,7 @@ export function CollectionLog({ tier, stats, onReset }: Props) {
       <p className="log__summary">
         {stats.opened.toLocaleString('en-US')} {stats.opened === 1 ? 'casket' : 'caskets'} opened · {got.length}/{uniques.length} uniques
         {stats.opened > 0 && <> · average {formatGp(avg)} gp</>}
+        {stats.totalMinutes > 0 && <> · ~{formatDuration(stats.totalMinutes)} on trails</>}
       </p>
       <ul className="log__grid">
         {uniques.map((name) => (

@@ -7,6 +7,8 @@ export interface TierStats {
   opened: number;
   /** Sum of casket values at the prices current when each was opened. */
   totalValue: number;
+  /** Made-up trail time across every casket opened, in minutes. */
+  totalMinutes: number;
   /** Rare items (uniques, mega-rares, tertiary) by name: times obtained. */
   log: Record<string, number>;
 }
@@ -14,7 +16,7 @@ export interface TierStats {
 export type Stats = Record<Tier, TierStats>;
 
 export function emptyStats(): Stats {
-  return Object.fromEntries(TIERS.map((t) => [t, { opened: 0, totalValue: 0, log: {} }])) as unknown as Stats;
+  return Object.fromEntries(TIERS.map((t) => [t, { opened: 0, totalValue: 0, totalMinutes: 0, log: {} }])) as unknown as Stats;
 }
 
 export function loadStats(storage: Storage | undefined = globalThis.localStorage): Stats {
@@ -36,14 +38,20 @@ export function saveStats(stats: Stats, storage: Storage | undefined = globalThi
   }
 }
 
-export function recordCaskets(stats: Stats, caskets: Casket[], valueOf: (c: Casket) => number): Stats {
+export function recordCaskets(
+  stats: Stats,
+  caskets: Casket[],
+  valueOf: (c: Casket) => number,
+  minutesOf: (c: Casket, index: number) => number = () => 0,
+): Stats {
   const next: Stats = { ...stats };
-  for (const c of caskets) {
+  caskets.forEach((c, i) => {
     const s = { ...next[c.tier], log: { ...next[c.tier].log } };
     s.opened += 1;
     s.totalValue += valueOf(c);
+    s.totalMinutes += minutesOf(c, i);
     for (const r of c.rewards) if (RARE_TABLES.has(r.table)) s.log[r.name] = (s.log[r.name] ?? 0) + 1;
     next[c.tier] = s;
-  }
+  });
   return next;
 }
