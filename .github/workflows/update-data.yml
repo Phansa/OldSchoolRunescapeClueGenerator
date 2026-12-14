@@ -1,0 +1,31 @@
+name: Refresh clue data from the OSRS Wiki
+on:
+  schedule:
+    - cron: '0 6 * * 1' # Mondays 06:00 UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run update-data
+      - run: npm test
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: automated/clue-data
+          commit-message: Refresh clue reward data from the OSRS Wiki
+          title: Refresh clue reward data from the OSRS Wiki
+          body: |
+            Automated weekly refresh of `src/data/clues.json` from the OSRS Wiki
+            [Reward casket](https://oldschool.runescape.wiki/w/Reward_casket) pages.
+            Review the diff for new or changed rewards before merging.
+          add-paths: src/data/clues.json
+          delete-branch: true
