@@ -1,0 +1,106 @@
+:root {
+  --bg: #1e1a14;
+  --panel: #3e3529;
+  --panel-border: #5a4d3b;
+  --parchment: #d8ccb4;
+  --text: #f2e9d8;
+  --muted: #b5a88f;
+  --gold: #ffcf3f;
+  --unique: #a335ee;
+  --mega: #ff8000;
+  --bonus: #1eff00;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--gold); }
+
+.app { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+
+.header { text-align: center; margin-bottom: 20px; }
+.header h1 { margin: 0 0 4px; color: var(--gold); letter-spacing: 0.02em; }
+.header p { margin: 0; color: var(--muted); }
+
+.tiers { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 16px; }
+.tier {
+  border: 2px solid transparent; border-radius: 6px; padding: 8px 16px; font-weight: 600;
+  color: #fff; cursor: pointer; opacity: 0.75;
+}
+.tier:hover, .tier:focus-visible { opacity: 1; }
+.tier--active { opacity: 1; border-color: var(--gold); }
+.tier--beginner { background: #7a6a4f; }
+.tier--easy { background: #2e7d32; }
+.tier--medium { background: #1565c0; }
+.tier--hard { background: #6a1b9a; }
+.tier--elite { background: #b8860b; }
+.tier--master { background: #b71c1c; }
+
+.panel {
+  background: var(--panel); border: 2px solid var(--panel-border); border-radius: 8px;
+  padding: 16px; margin-bottom: 16px;
+}
+
+.open { text-align: center; }
+.open__hint { margin: 0 0 12px; color: var(--muted); }
+.open__buttons { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.primary {
+  background: var(--gold); color: #2a2216; border: 0; border-radius: 6px; padding: 10px 18px;
+  font-weight: 700; cursor: pointer;
+}
+.primary:hover, .primary:focus-visible { filter: brightness(1.1); }
+
+.loot__total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+.loot__label { color: var(--muted); }
+.loot__value { font-size: 1.8rem; font-weight: 800; color: var(--gold); }
+.loot__avg { color: var(--muted); }
+.notice { color: var(--muted); font-size: 0.9rem; margin: 0 0 12px; }
+
+.loot__grid {
+  list-style: none; margin: 0; padding: 0; display: grid; gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+.item {
+  display: flex; gap: 10px; align-items: center; background: #2b241b; border-radius: 6px;
+  padding: 8px; border-left: 4px solid transparent;
+}
+.item--unique { border-left-color: var(--unique); }
+.item--megaRare { border-left-color: var(--mega); box-shadow: 0 0 12px rgba(255, 128, 0, 0.4); }
+.item--tertiary { border-left-color: var(--bonus); }
+.item__icon {
+  position: relative; flex: 0 0 48px; height: 48px; display: grid; place-items: center;
+  background: #1a160f; border-radius: 4px;
+}
+.item__icon img { max-width: 40px; max-height: 40px; image-rendering: pixelated; }
+.item__qty {
+  position: absolute; top: 0; left: 2px; font-size: 0.7rem; font-weight: 700; color: #ffff00;
+  text-shadow: 1px 1px 0 #000;
+}
+.item__body { min-width: 0; }
+.item__name { font-size: 0.9rem; overflow-wrap: anywhere; }
+.item__noted { color: var(--muted); font-size: 0.8rem; }
+.item__value { color: var(--gold); font-weight: 600; font-size: 0.9rem; }
+
+.badge { display: inline-block; font-size: 0.7rem; font-weight: 700; border-radius: 3px; padding: 0 5px; color: #fff; }
+.badge--unique { background: var(--unique); }
+.badge--megaRare { background: var(--mega); }
+.badge--tertiary { background: #2e7d32; }
+
+.log__header { display: flex; justify-content: space-between; align-items: baseline; }
+.log__header h2 { margin: 0; font-size: 1.1rem; }
+.log__summary { color: var(--muted); margin: 4px 0 12px; }
+.log__grid {
+  list-style: none; margin: 0; padding: 0; display: grid; gap: 4px;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+}
+.log__slot {
+  position: relative; height: 44px; display: grid; place-items: center; background: #1a160f;
+  border-radius: 4px; opacity: 0.3; filter: grayscale(1);
+}
+.log__slot--got { opacity: 1; filter: none; }
+.log__slot img { max-width: 36px; max-height: 32px; }
+.link-button { background: none; border: 0; color: var(--gold); cursor: pointer; text-decoration: underline; }
+
+.footer { color: var(--muted); font-size: 0.8rem; text-align: center; margin-top: 24px; }
