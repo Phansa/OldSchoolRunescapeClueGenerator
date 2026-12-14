@@ -36,7 +36,7 @@ A scheduled GitHub Action (`.github/workflows/update-data.yml`) re-runs the scri
 
 ## Deployment
 
-Pushing to `master` runs `.github/workflows/deploy.yml`, which builds the site and publishes `dist/` to the `gh-pages` branch.
+Pushing to `master` runs `.github/workflows/deploy.yml`, which builds the site and deploys `dist/` with GitHub Pages Actions. The repository's Pages source must be set to "GitHub Actions" (Settings → Pages).
 
 ## Credits
 
