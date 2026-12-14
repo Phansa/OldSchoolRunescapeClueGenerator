@@ -4,6 +4,7 @@ import { ItemCard } from './components/ItemCard';
 import { TIERS, TIER_DATA, TIER_LABELS, type Tier } from './lib/data';
 import { fetchPrices, formatGp, unitPrice, type PriceTable } from './lib/prices';
 import { openCasket, stackRewards, type Casket, type Reward } from './lib/roll';
+import { formatDuration, generateTrail, type Trail } from './lib/trail';
 import { emptyStats, loadStats, recordCaskets, saveStats, type Stats } from './lib/stats';
 
 const BATCHES = [1, 10, 100] as const;
@@ -12,6 +13,7 @@ interface Opening {
   tier: Tier;
   count: number;
   rewards: Reward[];
+  trails: Trail[];
 }
 
 function casketValue(c: { rewards: Reward[] }, prices: PriceTable | null): number {
@@ -39,8 +41,16 @@ export default function App() {
 
   function open(count: number) {
     const caskets: Casket[] = Array.from({ length: count }, () => openCasket(tier));
-    setOpening({ tier, count, rewards: stackRewards(caskets.flatMap((c) => c.rewards)) });
-    setStats((s) => recordCaskets(s, caskets, (c) => casketValue(c, prices)));
+    const trails = caskets.map(() => generateTrail(tier));
+    setOpening({ tier, count, rewards: stackRewards(caskets.flatMap((c) => c.rewards)), trails });
+    setStats((s) =>
+      recordCaskets(
+        s,
+        caskets,
+        (c) => casketValue(c, prices),
+        (_, i) => trails[i].minutes,
+      ),
+    );
   }
 
   const sorted = useMemo(() => {
@@ -104,6 +114,7 @@ export default function App() {
               <span className="loot__avg">{formatGp(Math.round(total / opening.count))} gp per casket</span>
             )}
           </div>
+          <TrailSummary trails={opening.trails} />
           {priceError && <p className="notice">Live prices are unavailable right now ({priceError}), so values can't be shown.</p>}
           {untradeable > 0 && prices && (
             <p className="notice">
@@ -133,5 +144,34 @@ export default function App() {
         . Not affiliated with Jagex.
       </footer>
     </div>
+  );
+}
+
+function TrailSummary({ trails }: { trails: Trail[] }) {
+  const minutes = trails.reduce((s, t) => s + t.minutes, 0);
+  const steps = trails.reduce((s, t) => s + t.steps.length, 0);
+  if (trails.length === 1) {
+    const [trail] = trails;
+    return (
+      <div className="trail">
+        <p className="trail__summary">
+          Trail: {trail.steps.length} {trail.steps.length === 1 ? 'step' : 'steps'} · ~{formatDuration(minutes)}{' '}
+          <span className="trail__note">(estimate)</span>
+        </p>
+        <ol className="trail__steps">
+          {trail.steps.map((s, i) => (
+            <li key={i} className="trail__step">
+              {s.type} <span className="trail__time">{formatDuration(s.minutes)}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    );
+  }
+  return (
+    <p className="trail__summary trail">
+      Trails: {steps.toLocaleString('en-US')} steps · ~{formatDuration(minutes)} total · ~
+      {formatDuration(minutes / trails.length)} per clue <span className="trail__note">(estimate)</span>
+    </p>
   );
 }

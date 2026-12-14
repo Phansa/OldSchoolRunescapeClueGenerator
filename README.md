@@ -11,6 +11,7 @@ Live site: https://phansa.github.io/OldSchoolRunescapeClueGenerator/
 - Live item values from the OSRS Wiki real-time prices API (mid-point of the latest buy and sell prices), with a total for the casket. Untradeable items are marked and left out of the total.
 - Open 1, 10 or 100 caskets at once.
 - A collection log per tier, saved in your browser.
+- A made-up estimate of each clue's trail: step count from the tier's real range (Beginner 1–3 up to Master 6–8), with invented step types and times, plus totals when opening many.
 
 ## Development
 
